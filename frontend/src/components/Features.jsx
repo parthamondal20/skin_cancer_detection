@@ -42,7 +42,7 @@ const Features = () => {
                         Why Choose <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">SkinAI</span>?
                     </h2>
                     <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-                        Powered by state-of-the-art AI technology, delivering clinical-grade accuracy you can trust.
+                        Powered by of-the-art AI technology, delivering clinical-grade accuracy you can trust.
                     </p>
                 </div>
 
