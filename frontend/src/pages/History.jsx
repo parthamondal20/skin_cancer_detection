@@ -1,0 +1,35 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Clock } from 'lucide-react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+
+const History = () => {
+    return (
+        <div className="min-h-screen bg-white flex flex-col">
+            <Navbar />
+
+            <main className="flex-grow flex items-center justify-center px-4 py-20">
+                <div className="text-center max-w-2xl">
+                    <Clock className="w-16 h-16 text-sky-500 mx-auto mb-6" />
+                    <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                        Analysis History
+                    </h1>
+                    <p className="text-gray-600 mb-8">
+                        This page will show your past analysis results. Login functionality will be added soon.
+                    </p>
+                    <Link
+                        to="/"
+                        className="inline-block bg-sky-500 text-white px-6 py-3 rounded-lg hover:bg-sky-600 transition-colors font-medium"
+                    >
+                        Back to Home
+                    </Link>
+                </div>
+            </main>
+
+            <Footer />
+        </div>
+    );
+};
+
+export default History;

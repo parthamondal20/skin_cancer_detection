@@ -1,30 +1,46 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Activity } from 'lucide-react';
 
 const Navbar = () => {
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10">
+        <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    <div className="flex items-center space-x-2">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center animate-pulse">
-                            <span className="text-2xl">🔬</span>
+                <div className="flex justify-between items-center h-16">
+                    {/* Logo */}
+                    <Link to="/" className="flex items-center space-x-2 group">
+                        <div className="bg-sky-500 p-2 rounded-lg group-hover:bg-sky-600 transition-colors">
+                            <Activity className="w-6 h-6 text-white" />
                         </div>
-                        <span className="text-xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                            SkinAI
-                        </span>
-                    </div>
+                        <span className="text-xl font-semibold text-gray-900">SkinCare AI</span>
+                    </Link>
+
+                    {/* Navigation Links */}
                     <div className="hidden md:flex items-center space-x-8">
-                        <a href="#features" className="text-gray-300 hover:text-white transition-colors">Features</a>
-                        <a href="#how-it-works" className="text-gray-300 hover:text-white transition-colors">How It Works</a>
-                        <a href="#upload" className="text-gray-300 hover:text-white transition-colors">Try Now</a>
-                        <button className="px-6 py-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30">
+                        <Link to="/" className="text-gray-700 hover:text-sky-500 transition-colors font-medium">
+                            Home
+                        </Link>
+                        <Link to="/history" className="text-gray-700 hover:text-sky-500 transition-colors font-medium">
+                            History
+                        </Link>
+                        <a href="#about" className="text-gray-700 hover:text-sky-500 transition-colors font-medium">
+                            About
+                        </a>
+                    </div>
+
+                    {/* Auth Buttons (Placeholder) */}
+                    <div className="flex items-center space-x-4">
+                        <button className="text-gray-700 hover:text-sky-500 transition-colors font-medium">
+                            Sign In
+                        </button>
+                        <button className="bg-sky-500 text-white px-4 py-2 rounded-lg hover:bg-sky-600 transition-colors font-medium">
                             Get Started
                         </button>
                     </div>
                 </div>
             </div>
         </nav>
-    )
-}
+    );
+};
 
-export default Navbar
+export default Navbar;
