@@ -1,12 +1,10 @@
-import mongoose from "mongoose";
-const connectDB = async () => {
-    try {
-        const connect = await mongoose.connect(process.env.MONGO_URL);
-        console.log(`MongoDB Connected: ${connect.connection.host}`);
-    } catch (error) {
-        console.log(error);
-        process.exit(1);
-    }
-}
-
-export default connectDB;
+import "dotenv/config";
+import { Pool } from "pg";
+const pool = new Pool({
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT,
+})
+export default pool;

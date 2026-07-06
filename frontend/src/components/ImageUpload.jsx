@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { motion } from 'framer-motion';
-import { Upload, X, Image as ImageIcon } from 'lucide-react';
+import { Upload, X, Loader2 } from 'lucide-react';
 
-const ImageUpload = ({ onImageSelect }) => {
+const ImageUpload = ({ onImageSelect, onAnalyze, isLoading }) => {
     const [preview, setPreview] = useState(null);
     const [error, setError] = useState('');
 
@@ -85,7 +85,8 @@ const ImageUpload = ({ onImageSelect }) => {
                     </div>
                     <button
                         onClick={clearImage}
-                        className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors shadow-lg"
+                        disabled={isLoading}
+                        className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors shadow-lg disabled:opacity-50"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -97,8 +98,19 @@ const ImageUpload = ({ onImageSelect }) => {
             )}
 
             {preview && (
-                <button className="w-full mt-6 bg-sky-500 text-white px-6 py-3 rounded-lg hover:bg-sky-600 transition-colors font-medium">
-                    Analyze Image
+                <button
+                    onClick={onAnalyze}
+                    disabled={isLoading}
+                    className="w-full mt-6 bg-sky-500 text-white px-6 py-3 rounded-lg hover:bg-sky-600 transition-colors font-medium flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                    {isLoading ? (
+                        <>
+                            <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                            Uploading...
+                        </>
+                    ) : (
+                        'Analyze Image'
+                    )}
                 </button>
             )}
         </div>
@@ -106,3 +118,4 @@ const ImageUpload = ({ onImageSelect }) => {
 };
 
 export default ImageUpload;
+
